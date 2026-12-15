@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: codeit-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install .
+    startCommand: python -m app.seed && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: MONGODB_URL
+        sync: false
+      - key: MONGODB_DB
+        value: codeit
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JUDGE0_URL
+        value: https://ce.judge0.com
+      - key: JUDGE0_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        value: https://codeit-modern-web-p0ok.onrender.com
+
+  - type: web
+    name: codeit-modern-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://codeit-api-p0ok.onrender.com/api/*
+      - type: rewrite
+        source: /*
+        destination: /index.html
