@@ -21,10 +21,10 @@ services:
       - key: JUDGE0_API_KEY
         sync: false
       - key: CORS_ORIGINS
-        value: https://codeit-web.onrender.com
+        value: https://codeit-modern-web.onrender.com
 
   - type: web
-    name: codeit-web
+    name: codeit-modern-web
     runtime: static
     rootDir: frontend
     buildCommand: npm ci && npm run build
