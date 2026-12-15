@@ -47,3 +47,7 @@ if (!document.createRange || !Range.prototype.getClientRects) {
   Range.prototype.getClientRects = () => ({ length: 0, item: () => null, [Symbol.iterator]: [][Symbol.iterator] }) as unknown as DOMRectList;
   Range.prototype.getBoundingClientRect = () => new DOMRect();
 }
+
+import { retryConfig } from "@/lib/api";
+
+retryConfig.wakeTimeoutMs = 0;

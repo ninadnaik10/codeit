@@ -165,7 +165,30 @@ function resolveUrl(path: string): string {
   return relative;
 }
 
+const RETRY_STATUSES = new Set([502, 503, 504]);
+export const retryConfig = { wakeTimeoutMs: 90_000 };
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+// Render free instances sleep when idle; the proxy returns 502/503/504 until the API wakes up.
 export async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
+  const deadline = Date.now() + retryConfig.wakeTimeoutMs;
+  for (let delay = 2000; ; delay = Math.min(delay * 1.5, 10_000)) {
+    try {
+      return await requestOnce<T>(method, path, body);
+    } catch (err) {
+      const retryable = err instanceof ApiError && (err.status === 0 || RETRY_STATUSES.has(err.status));
+      if (!retryable || Date.now() + delay > deadline) throw err;
+      await sleep(delay);
+    }
+  }
+}
+
+export function wakeServer(): void {
+  void fetch(resolveUrl("/health")).catch(() => undefined);
+}
+
+async function requestOnce<T>(method: string, path: string, body?: unknown): Promise<T> {
   const headers: Record<string, string> = { Accept: "application/json" };
   if (body !== undefined) headers["Content-Type"] = "application/json";
   const token = getToken();

@@ -7,6 +7,9 @@ import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { useEffect } from "react";
+
+import { wakeServer } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 
 const features = [
@@ -17,8 +20,17 @@ const features = [
 
 export default function LandingPage() {
   const { user } = useAuth();
+  useEffect(() => wakeServer(), []);
   return (
     <div className="min-h-screen">
+      <div
+        role="status"
+        data-testid="render-warning"
+        className="border-b border-amber-300 bg-amber-50 px-4 py-2 text-center text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200"
+      >
+        This app runs on a Render free instance. The server sleeps when idle and can take about 60 seconds to wake up
+        and respond. Your first request may be slow.
+      </div>
       <header className="container flex h-16 items-center justify-between">
         <Logo className="h-10" />
         <div className="flex items-center gap-2">
