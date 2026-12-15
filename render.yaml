@@ -21,7 +21,7 @@ services:
       - key: JUDGE0_API_KEY
         sync: false
       - key: CORS_ORIGINS
-        value: https://codeit-modern-web.onrender.com
+        value: https://codeit-modern-web-p0ok.onrender.com
 
   - type: web
     name: codeit-modern-web
@@ -32,7 +32,7 @@ services:
     routes:
       - type: rewrite
         source: /api/*
-        destination: https://codeit-api.onrender.com/api/*
+        destination: https://codeit-api-p0ok.onrender.com/api/*
       - type: rewrite
         source: /*
         destination: /index.html
