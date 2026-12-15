@@ -1,19 +1,50 @@
-# CodeIT
+# CodeIt Modern
 
-CodeIT is a specialized online coding platform designed for instructors to establish groups, post coding challenges,
-and oversee learners’ solution submissions and for learners to practice and compete with peers.
+Coding practice and exam platform. Rewrite of [codeit](https://github.com/ninadnaik10/codeit).
 
-### Tech Stack
+- `frontend/`: Vite, React 18, TypeScript, Tailwind, shadcn/ui
+- `backend/`: FastAPI, MongoDB (motor), JWT auth
+- `e2e/`: Playwright end-to-end tests
+- `CONTRACT.md`: API contract shared by frontend and backend
 
-1. React.js
-2. Firebase
-3. AWS EC2
-4. Docker
+Only the backend talks to Judge0. The browser calls `/api/run` and `/api/submit`.
 
-### Screenshots
+## Run with Docker
 
-![screenshot](/images/1.png)
-![screenshot](/images/3.png)
-![screenshot](/images/4.png)
-![screenshot](/images/2.png)
-![image](https://github.com/ninadnaik10/codeit/assets/86565419/c3d40fce-37b0-45be-86b9-73423e0e6833)
+```bash
+echo "JWT_SECRET=$(openssl rand -hex 32)" > .env
+# optional: JUDGE0_URL=... and JUDGE0_API_KEY=... in .env
+docker compose up --build
+```
+
+Open http://localhost:8080. The backend seeds 3 practice problems on start.
+
+## Run locally
+
+Backend (needs MongoDB):
+
+```bash
+cd backend
+uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -e '.[dev]'
+cp .env.example .env
+.venv/bin/python -m app.seed
+.venv/bin/uvicorn app.main:app --reload --port 8000
+```
+
+Frontend:
+
+```bash
+cd frontend
+npm install
+npm run dev   # http://localhost:5173, proxies /api to :8000
+```
+
+## Tests
+
+```bash
+(cd backend && .venv/bin/python -m pytest -q)
+(cd frontend && npm run typecheck && npm run lint && npm test -- --run)
+(cd e2e && npm test)
+```
+
+E2E tests start an in-memory MongoDB and a fake Judge0 server. See `e2e/README.md`.
