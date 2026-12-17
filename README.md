@@ -9,6 +9,16 @@ Coding practice and exam platform. Rewrite of [codeit](https://github.com/ninadn
 
 Only the backend talks to Judge0. The browser calls `/api/run` and `/api/submit`.
 
+Live demo: https://codeit-modern-web-p0ok.onrender.com (Render free instance; the first request can take about 60 seconds while the server wakes up).
+
+## Screenshots
+
+![Screenshot 1](docs/screenshots/screenshot-1.png)
+
+![Screenshot 2](docs/screenshots/screenshot-2.png)
+
+![Screenshot 3](docs/screenshots/screenshot-3.png)
+
 ## Run with Docker
 
 ```bash
